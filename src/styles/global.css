@@ -2,20 +2,21 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-    --color-text: #201a42;
+    --color-text: rgb(20, 15, 35);
     --color-bg-top: rgb(230, 250, 255);
     --color-bg-bottom: rgb(155, 160, 230);
+    --color-border: color-mix(in srgb, var(--color-text) 50%, transparent);
 }
 
 .dark {
-    --color-text: #dbd7ff;
+    --color-text: rgb(220, 215, 255);
     --color-bg-top: rgb(55, 45, 100);
     --color-bg-bottom: rgb(15, 20, 30);
 }
 
 @layer base {
   body {
-    min-height: 100dvh;
+    min-height: 100vh;
     background: linear-gradient(
       to bottom,
       var(--color-bg-top),
@@ -28,16 +29,17 @@
 
 @layer components {
     .theme-button {
-        @apply cursor-pointer p-2 hover:ring-1 ring-[var(--color-bg-text)]
+        @apply cursor-pointer p-2.5 hover:ring-2 ring-[var(--color-border)];
     }
 
     .theme-button.active {
-        @apply ring-1 bg-[var(--color-bg-top)];
+        @apply ring-2 bg-[var(--color-bg-top)];
 
     }
 
     .section-surface {
-        @apply p-5 flex flex-col w-full border-1 border-[var(--color-text)];
+        @apply p-5 flex flex-col w-full border-2;
+        border-color: var(--color-border);
         background-color: color-mix(color-mix(in srgb, var(--color-bg-top) 50%, var(--color-bg-bottom) 50%) 95%, rgb(255, 255, 255) 5%);
     }
     

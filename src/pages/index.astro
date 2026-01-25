@@ -22,11 +22,11 @@ import "../styles/global.css";
 			projects.length > 0 ? (
 				<ul class="flex flex-col gap-5">
 					{projects.map((project) => (
-						<li class="border-1 border-[var(--color-text)] p-5">
+						<li class="border-2 border-[var(--color-border)] p-5">
 							<h2 class="font-semibold mb-2.5">
 								<a
 									href={project.url}
-									class="hover:underline focus:underline decoration-1"
+									class="hover:underline focus:underline decoration-2"
 								>
 									{project.title}
 								</a>
@@ -44,14 +44,14 @@ import "../styles/global.css";
 		<ul class="flex flex-wrap sm:flex-nowrap gap-5">
 			<li>
 				<a
-					class="flex gap-2.5 hover:underline focus:underline decoration-1"
+					class="flex gap-2.5 hover:underline focus:underline decoration-2"
 					href="https://www.github.com/JemappeIIe"
 					><span set:html={gitHubIcon} /><span>JemappeIIe</span></a
 				>
 			</li>
 			<li>
 				<a
-					class="flex gap-2.5 hover:underline focus:underline decoration-1"
+					class="flex gap-2.5 hover:underline focus:underline decoration-2"
 					href="https://www.linkedin.com/in/luka-chernyshov/"
 					><span set:html={linkedInLogo} /><span>Luka Chernyshov</span
 					></a

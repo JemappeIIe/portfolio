@@ -35,7 +35,7 @@ const { links } = Astro.props;
         >
             <li class="sm:mr-auto">
                 <a
-                    class="menu-link flex gap-2 hover:underline focus:underline decoration-1"
+                    class="menu-link flex gap-2 hover:underline focus:underline decoration-2"
                     href={links[0].href}
                 >
                     <span class="size-6" set:html={links[0].icon} />
@@ -47,7 +47,7 @@ const { links } = Astro.props;
                 links.slice(1).map((link: link) => (
                     <li>
                         <a
-                            class="menu-link flex gap-2.5 hover:underline focus:underline decoration-1"
+                            class="menu-link flex gap-2.5 hover:underline focus:underline decoration-2"
                             href={link.href}
                         >
                             <span class="size-6" set:html={link.icon} />
