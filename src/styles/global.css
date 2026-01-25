@@ -2,33 +2,43 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-    --color-bg: var(--color-blue-300);
-    --color-text: var(--color-blue-950);
+    --color-text: #201a42;
+    --color-bg-top: #f0efff;
+    --color-bg-bottom: #c6bfff;
 }
 
 .dark {
-    --color-bg: var(--color-blue-950);
-    --color-text: var(--color-blue-300);
+    --color-text: #dbd7ff;
+    --color-bg-top: #302663;
+    --color-bg-bottom: #110c2a;
 }
 
-body {
-    transition: background-color 100ms ease;
-    background-color: var(--color-bg);
+@layer base {
+  body {
+    min-height: 100dvh;
+    background: linear-gradient(
+      to bottom,
+      var(--color-bg-top),
+      var(--color-bg-bottom)
+    );
     color: var(--color-text);
+  }
 }
+
 
 @layer components {
+    .theme-button {
+        @apply cursor-pointer p-2 hover:ring-1 ring-[var(--color-bg-text)]
+    }
+
     .theme-button.active {
-        @apply ring-2 bg-blue-500/25;
+        @apply ring-1 bg-[var(--color-bg-top)];
+
     }
 
     .section-surface {
-        @apply p-5 flex flex-col w-full border-2 border-blue-500;
-        background-color: color-mix(in srgb, var(--color-bg) 80%, var(--color-white) 20%);
-    }
-
-    .dark .section-surface {
-        background-color: color-mix(in srgb, var(--color-bg) 80%, var(--color-black) 20%);
+        @apply p-5 flex flex-col w-full border-1 border-[var(--color-text)];
+        background-color: color-mix(in srgb, var(--color-bg-top) 50%, var(--color-bg-bottom) 50%);
     }
 
     .section-title {

@@ -4,8 +4,8 @@
 const { title = "", subtitle = "", id, aside = false } = Astro.props;
 ---
 
-<section id={id} class="section-root">
-    <div class="mx-5 sm:mx-10">
+<section id={id} class="section-root shadow-md mx-5 sm:mx-10">
+    <div>
         <div class="section-surface">
             <header class="mb-2.5">
                 {title && <h2 class="section-title">{title}</h2>}

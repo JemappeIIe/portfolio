@@ -7,7 +7,7 @@ const username = "JemappeIIe";
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="flex justify-between items-center mt-5 px-5 sm:px-10">
+<footer class="flex justify-between items-center mt-5 mb-5 px-5 sm:px-10">
     <p class="flex align-middle items-center content-center">
         © {currentYear}
         {username}
@@ -16,7 +16,7 @@ const currentYear = new Date().getFullYear();
         <li>
             <button
                 id="light-theme-button"
-                class="cursor-pointer theme-button p-2 hover:ring-2 ring-blue-500"
+                class="theme-button"
             >
                 <span
                     class="inline-block align-middle size-6"
@@ -28,7 +28,7 @@ const currentYear = new Date().getFullYear();
         <li>
             <button
                 id="dark-theme-button"
-                class="cursor-pointer theme-button p-2 hover:ring-2 ring-blue-500"
+                class="theme-button"
                 ><span
                     class="inline-block align-middle size-6"
                     set:html={moonIcon}
@@ -39,7 +39,7 @@ const currentYear = new Date().getFullYear();
         <li>
             <button
                 id="system-theme-button"
-                class="cursor-pointer theme-button p-2 hover:ring-2 ring-blue-500"
+                class="theme-button"
                 ><span
                     class="inline-block align-middle size-6"
                     set:html={systemIcon}

@@ -3,31 +3,55 @@ import Layout from "../layouts/Layout.astro";
 import Section from "../components/Section.astro";
 import gitHubIcon from "../assets/github.svg?raw";
 import linkedInLogo from "../assets/linkedin.svg?raw";
+import projects from "../data/projects.json";
+import "../styles/global.css";
 ---
 
 <Layout>
 	<Section title="About me" subtitle="">
 		<p>
-			Hi - I'm Luka. I study Computational Mathematics at the University
-			of Oslo and I'm building my skills in software development. Linux
-			enthusiast with an interest in finance.
+			Hi, my name is Luka. I study Mathematics: Data, Modeling, and
+			Computation at the University of Oslo 🇧🇻. I program in Python 🐍,
+			Java ☕, and Kotlin 🏝️, do web development, and explore technical
+			analysis 📊 as part of a finance club. Beyond that, I like learning
+			about history ⏳, traveling ✈️, and watching movies 🎥
 		</p>
 	</Section>
 	<Section id="projects" title="Projects" subtitle="" aside>
-		<span class="italic opacity-80 text-sm">Work in progress...</span>
+		{
+			projects.length > 0 ? (
+				<ul class="flex flex-col gap-5">
+					{projects.map((project) => (
+						<li class="border-1 border-[var(--color-text)] p-5">
+							<h2 class="font-semibold mb-2.5">
+								<a
+									href={project.url}
+									class="hover:underline focus:underline decoration-1"
+								>
+									{project.title}
+								</a>
+							</h2>
+							<p>{project.description}</p>
+						</li>
+					))}
+				</ul>
+			) : (
+				<span class="italic opacity-80">Work in progress...</span>
+			)
+		}
 	</Section>
 	<Section id="contact" title="Contact" subtitle="" aside>
 		<ul class="flex flex-wrap sm:flex-nowrap gap-5">
 			<li>
 				<a
-					class="flex gap-2.5 hover:underline focus:underline decoration-2"
+					class="flex gap-2.5 hover:underline focus:underline decoration-1"
 					href="https://www.github.com/JemappeIIe"
 					><span set:html={gitHubIcon} /><span>JemappeIIe</span></a
 				>
 			</li>
 			<li>
 				<a
-					class="flex gap-2.5 hover:underline focus:underline decoration-2"
+					class="flex gap-2.5 hover:underline focus:underline decoration-1"
 					href="https://www.linkedin.com/in/luka-chernyshov/"
 					><span set:html={linkedInLogo} /><span>Luka Chernyshov</span
 					></a
