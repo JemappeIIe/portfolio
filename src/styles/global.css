@@ -3,14 +3,14 @@
 
 :root {
     --color-text: #201a42;
-    --color-bg-top: #f0efff;
-    --color-bg-bottom: #c6bfff;
+    --color-bg-top: rgb(230, 250, 255);
+    --color-bg-bottom: rgb(155, 160, 230);
 }
 
 .dark {
     --color-text: #dbd7ff;
-    --color-bg-top: #302663;
-    --color-bg-bottom: #110c2a;
+    --color-bg-top: rgb(55, 45, 100);
+    --color-bg-bottom: rgb(15, 20, 30);
 }
 
 @layer base {
@@ -38,7 +38,11 @@
 
     .section-surface {
         @apply p-5 flex flex-col w-full border-1 border-[var(--color-text)];
-        background-color: color-mix(in srgb, var(--color-bg-top) 50%, var(--color-bg-bottom) 50%);
+        background-color: color-mix(color-mix(in srgb, var(--color-bg-top) 50%, var(--color-bg-bottom) 50%) 95%, rgb(255, 255, 255) 5%);
+    }
+    
+    .dark .section-surface {
+        background-color: color-mix(color-mix(in srgb, var(--color-bg-top) 50%, var(--color-bg-bottom) 50%) 95%, rgb(0, 0, 0) 5%);
     }
 
     .section-title {
