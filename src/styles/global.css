@@ -2,16 +2,16 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-    --color-text: rgb(20, 15, 35);
-    --color-bg-top: rgb(230, 250, 255);
-    --color-bg-bottom: rgb(155, 160, 230);
+    --color-text: rgb(40, 40, 80);
+    --color-bg-top: rgb(240, 230, 255);
+    --color-bg-bottom: rgb(180, 170, 230);
     --color-border: color-mix(in srgb, var(--color-text) 50%, transparent);
 }
 
 .dark {
-    --color-text: rgb(220, 215, 255);
-    --color-bg-top: rgb(55, 45, 100);
-    --color-bg-bottom: rgb(15, 20, 30);
+    --color-text: rgb(230, 220, 255);
+    --color-bg-top: rgb(50, 40, 100);
+    --color-bg-bottom: rgb(20, 20, 40);
 }
 
 @layer base {
